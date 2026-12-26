@@ -4,7 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weather"
+<<<<<<< HEAD
 version = "2.0.0"
+=======
+version = "1.0.0"
+>>>>>>> 2fc52e2cc70caa071aba90698a3ad8323502eb0f
 description = "WeatherFlow Analytics — Multi-City End-to-End ETL"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -30,4 +34,9 @@ line-length = 88
 
 target-version = "py311"
 
+<<<<<<< HEAD
 target-version = "py311"
+=======
+target-version = "py311"
+
+>>>>>>> 2fc52e2cc70caa071aba90698a3ad8323502eb0f

@@ -60,4 +60,11 @@ Thumbs.db
 
 # IDE files
 .idea/
+<<<<<<< HEAD
 .vscode/
+=======
+.vscode/
+
+
+
+>>>>>>> 2fc52e2cc70caa071aba90698a3ad8323502eb0f

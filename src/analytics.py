@@ -1,4 +1,109 @@
 import sqlite3
+
+import pandas as pd
+
+
+def get_weather_data(database_path: str) -> pd.DataFrame:
+    """Return full weather table."""
+
+    with sqlite3.connect(database_path) as connection:
+        return pd.read_sql_query(
+            """
+            SELECT *
+            FROM weather_daily
+            ORDER BY city, date;
+            """,
+            connection,
+        )
+
+
+def get_summary_metrics(database_path: str, city: str) -> dict:
+    """Return KPI summary for selected city."""
+
+    query = """
+    SELECT
+        city,
+        ROUND(AVG(avg_temp_c), 2) AS avg_temp_c,
+        ROUND(SUM(precipitation_mm), 2) AS total_precipitation_mm,
+        ROUND(AVG(wind_speed_max_kmh), 2) AS avg_wind_speed_kmh,
+        COUNT(*) AS forecast_days
+    FROM weather_daily
+    WHERE city = ?
+    GROUP BY city;
+    """
+
+    with sqlite3.connect(database_path) as connection:
+        result = pd.read_sql_query(query, connection, params=(city,))
+
+    if result.empty:
+        return {
+            "city": city,
+            "avg_temp_c": 0,
+            "total_precipitation_mm": 0,
+            "avg_wind_speed_kmh": 0,
+            "forecast_days": 0,
+        }
+
+    return result.iloc[0].to_dict()
+
+
+def get_rainy_days(database_path: str, city: str) -> int:
+    """Return number of rainy forecast days."""
+
+    query = """
+    SELECT COUNT(*) AS rainy_days
+    FROM weather_daily
+    WHERE city = ?
+      AND is_rainy_day = 1;
+    """
+
+    with sqlite3.connect(database_path) as connection:
+        result = pd.read_sql_query(query, connection, params=(city,))
+
+    return int(result.iloc[0]["rainy_days"])
+
+
+def get_temperature_extremes(database_path: str, city: str) -> pd.DataFrame:
+    """Return hottest and coldest days."""
+
+    query = """
+    WITH ranked AS (
+        SELECT
+            date,
+            city,
+            temperature_max_c,
+            temperature_min_c,
+            avg_temp_c,
+            precipitation_mm,
+            wind_speed_max_kmh
+        FROM weather_daily
+        WHERE city = ?
+    )
+    SELECT
+        'Hottest Day' AS metric,
+        date,
+        temperature_max_c AS value_c
+    FROM ranked
+    ORDER BY temperature_max_c DESC
+    LIMIT 1
+    """
+
+    query2 = """
+    SELECT
+        'Coldest Day' AS metric,
+        date,
+        temperature_min_c AS value_c
+    FROM weather_daily
+    WHERE city = ?
+    ORDER BY temperature_min_c ASC
+    LIMIT 1
+    """
+
+    with sqlite3.connect(database_path) as connection:
+        hottest = pd.read_sql_query(query, connection, params=(city,))
+        coldest = pd.read_sql_query(query2, connection, params=(city,))
+
+    return pd.concat([hottest, coldest], ignore_index=True)
 import pandas as pd
 
 def read_sql(database_path: str, query: str, params=()):

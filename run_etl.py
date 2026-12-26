@@ -6,6 +6,21 @@ from src.load import load_weather_data
 
 def main() -> None:
     settings = Settings()
+
+    print("Starting WeatherFlow ETL pipeline...")
+    print(f"City: {settings.city}")
+    print(f"Coordinates: {settings.latitude}, {settings.longitude}")
+
+    raw_data = fetch_weather_data(settings)
+    weather_df = transform_weather_data(raw_data, settings)
+    load_weather_data(weather_df, settings.database_path)
+
+    print("ETL completed successfully.")
+    print(f"Rows loaded: {len(weather_df)}")
+    print(f"Database: {settings.database_path}")
+
+def main() -> None:
+    settings = Settings()
     frames = []
     print("Starting WeatherFlow multi-city ETL pipeline...")
     for city in CITIES:

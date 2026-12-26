@@ -1,21 +1,43 @@
+import sqlite3
 from pathlib import Path
+
+import pandas as pd
 import plotly.express as px
 import streamlit as st
-from src.config import Settings
-from src.analytics import get_weather_data, get_summary_metrics, get_country_summary, get_continent_summary, get_rainy_days, get_temperature_extremes
 
-st.set_page_config(page_title="WeatherFlow Analytics", page_icon="🌦️", layout="wide")
+from src.config import Settings
+from src.analytics import (
+    get_weather_data,
+    get_summary_metrics,
+    get_rainy_days,
+    get_temperature_extremes,
+)
+
+
+st.set_page_config(
+    page_title="WeatherFlow Analytics",
+    page_icon="🌦️",
+    layout="wide",
+)
+
 settings = Settings()
 db_path = Path(settings.database_path)
 
 st.title("WeatherFlow Analytics")
+<<<<<<< HEAD
 st.caption("Multi-City ETL Pipeline: Python → SQL → SQLite → Streamlit Dashboard")
+=======
+st.caption("End-to-End ETL Pipeline: Python → SQL → Streamlit Dashboard")
+>>>>>>> 2fc52e2cc70caa071aba90698a3ad8323502eb0f
 
 if not db_path.exists():
-    st.error("Database not found. Run `python run_etl.py` first."); st.stop()
+    st.error("Database not found. Please run `python run_etl.py` first.")
+    st.stop()
+
 df = get_weather_data(settings.database_path)
 
 if df.empty:
+<<<<<<< HEAD
     st.warning("No weather data found. Run `python run_etl.py`."); st.stop()
 st.sidebar.header("Filters")
 continents = ["All"] + sorted(df["continent"].unique())
@@ -27,16 +49,36 @@ selected_country = st.sidebar.selectbox("Select Country", countries)
 if selected_country != "All": filtered_df = filtered_df[filtered_df["country"] == selected_country]
 selected_city = st.sidebar.selectbox("Select City", sorted(filtered_df["city"].unique()))
 city_df = filtered_df[filtered_df["city"] == selected_city].copy()
+=======
+    st.warning("No weather data found. Please run `python run_etl.py`.")
+    st.stop()
+
+cities = sorted(df["city"].unique())
+selected_city = st.sidebar.selectbox("Select City", cities)
+
+city_df = df[df["city"] == selected_city].copy()
+
+st.sidebar.markdown("### Project Pipeline")
+st.sidebar.write("API Extract → Pandas Transform → SQLite Load → SQL Dashboard")
+
+>>>>>>> 2fc52e2cc70caa071aba90698a3ad8323502eb0f
 summary = get_summary_metrics(settings.database_path, selected_city)
 rainy_days = get_rainy_days(settings.database_path, selected_city)
 extremes = get_temperature_extremes(settings.database_path, selected_city)
 
+<<<<<<< HEAD
 col1,col2,col3,col4 = st.columns(4)
+=======
+col1, col2, col3, col4 = st.columns(4)
+
+>>>>>>> 2fc52e2cc70caa071aba90698a3ad8323502eb0f
 col1.metric("Average Temp °C", f"{summary['avg_temp_c']:.1f}")
 col2.metric("Total Rain mm", f"{summary['total_precipitation_mm']:.1f}")
 col3.metric("Average Wind km/h", f"{summary['avg_wind_speed_kmh']:.1f}")
 col4.metric("Rainy Days", int(rainy_days))
+
 st.markdown("---")
+<<<<<<< HEAD
 st.subheader("Global City Comparison")
 
 comparison_col1, comparison_col2 = st.columns(2)
@@ -63,14 +105,70 @@ fig = px.line(city_df, x="date", y="wind_speed_max_kmh", markers=True, title=f"M
 st.plotly_chart(fig, use_container_width=True)
 st.markdown("---")
 left,right = st.columns(2)
+=======
+
+chart_col1, chart_col2 = st.columns(2)
+
+with chart_col1:
+    st.subheader("Temperature Trend")
+    fig_temp = px.line(
+        city_df,
+        x="date",
+        y=["temperature_max_c", "temperature_min_c", "avg_temp_c"],
+        markers=True,
+        title=f"Daily Temperature Trend — {selected_city}",
+        labels={"value": "Temperature °C", "date": "Date", "variable": "Metric"},
+    )
+    st.plotly_chart(fig_temp, use_container_width=True)
+
+with chart_col2:
+    st.subheader("Precipitation")
+    fig_rain = px.bar(
+        city_df,
+        x="date",
+        y="precipitation_mm",
+        title=f"Daily Precipitation — {selected_city}",
+        labels={"precipitation_mm": "Precipitation mm", "date": "Date"},
+    )
+    st.plotly_chart(fig_rain, use_container_width=True)
+
+st.subheader("Wind Speed")
+fig_wind = px.line(
+    city_df,
+    x="date",
+    y="wind_speed_max_kmh",
+    markers=True,
+    title=f"Maximum Daily Wind Speed — {selected_city}",
+    labels={"wind_speed_max_kmh": "Wind Speed km/h", "date": "Date"},
+)
+st.plotly_chart(fig_wind, use_container_width=True)
+
+st.markdown("---")
+
+left, right = st.columns(2)
+>>>>>>> 2fc52e2cc70caa071aba90698a3ad8323502eb0f
 
 with left:
     st.subheader("Temperature Extremes")
     st.dataframe(extremes, use_container_width=True)
 
 with right:
+<<<<<<< HEAD
     st.subheader("Country-Level SQL Summary")
     st.dataframe(get_country_summary(settings.database_path), use_container_width=True)
+=======
+    st.subheader("SQL Summary")
+    st.dataframe(pd.DataFrame([summary]), use_container_width=True)
+>>>>>>> 2fc52e2cc70caa071aba90698a3ad8323502eb0f
 
 with st.expander("View Raw Weather Data"):
-    st.dataframe(filtered_df, use_container_width=True)
+    st.dataframe(city_df, use_container_width=True)
+
+st.markdown("### Analyst Notes")
+st.write(
+    """
+    This dashboard demonstrates a full-stack analyst workflow:
+    extracting live API data, transforming it into an analytics-ready format,
+    storing it in SQL, and building an interactive dashboard for decision-making.
+    """
+)
