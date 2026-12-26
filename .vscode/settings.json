@@ -1,5 +1,6 @@
 {
     "powerquery.client.additionalSymbolsDirectories": [
-        "/Users/user/Desktop/projects/weatherflow-analytics-multicity-src/.vscode/excel-pq-symbols"
+        "/Users/user/Desktop/projects/weatherflow-analytics-multicity-src/.vscode/excel-pq-symbols",
+        "/Users/user/Desktop/uni projects/weatherflow-analytics-multicity-src/.vscode/excel-pq-symbols"
     ]
 }
