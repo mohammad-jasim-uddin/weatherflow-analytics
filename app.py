@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 import sqlite3
 from pathlib import Path
 
@@ -51,7 +51,7 @@ extremes = get_temperature_extremes(settings.database_path, selected_city)
 
 col1, col2, col3, col4 = st.columns(4)
 
-=======
+
 from pathlib import Path
 import plotly.express as px
 import streamlit as st
@@ -82,13 +82,12 @@ city_df = filtered_df[filtered_df["city"] == selected_city].copy()
 summary = get_summary_metrics(settings.database_path, selected_city)
 rainy_days = get_rainy_days(settings.database_path, selected_city)
 extremes = get_temperature_extremes(settings.database_path, selected_city)
+
 col1,col2,col3,col4 = st.columns(4)
->>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
 col1.metric("Average Temp °C", f"{summary['avg_temp_c']:.1f}")
 col2.metric("Total Rain mm", f"{summary['total_precipitation_mm']:.1f}")
 col3.metric("Average Wind km/h", f"{summary['avg_wind_speed_kmh']:.1f}")
 col4.metric("Rainy Days", int(rainy_days))
-<<<<<<< HEAD
 
 st.markdown("---")
 
@@ -131,7 +130,6 @@ st.plotly_chart(fig_wind, use_container_width=True)
 st.markdown("---")
 
 left, right = st.columns(2)
-=======
 st.markdown("---")
 st.subheader("Global City Comparison")
 
@@ -159,14 +157,13 @@ fig = px.line(city_df, x="date", y="wind_speed_max_kmh", markers=True, title=f"M
 st.plotly_chart(fig, use_container_width=True)
 st.markdown("---")
 left,right = st.columns(2)
->>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
+
 
 with left:
     st.subheader("Temperature Extremes")
     st.dataframe(extremes, use_container_width=True)
 
 with right:
-<<<<<<< HEAD
     st.subheader("SQL Summary")
     st.dataframe(pd.DataFrame([summary]), use_container_width=True)
 
@@ -181,10 +178,9 @@ st.write(
     storing it in SQL, and building an interactive dashboard for decision-making.
     """
 )
-=======
     st.subheader("Country-Level SQL Summary")
     st.dataframe(get_country_summary(settings.database_path), use_container_width=True)
 
 with st.expander("View Raw Weather Data"):
     st.dataframe(filtered_df, use_container_width=True)
->>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
+
