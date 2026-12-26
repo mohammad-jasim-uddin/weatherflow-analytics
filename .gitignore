@@ -62,9 +62,5 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Logs
-<<<<<<< HEAD
-*.log
-=======
-*.log
->>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
+
+
