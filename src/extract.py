@@ -1,5 +1,4 @@
 import requests
-<<<<<<< HEAD
 
 from src.config import Settings
 
@@ -27,7 +26,6 @@ def fetch_weather_data(settings: Settings) -> dict:
     response = requests.get(url, params=params, timeout=30)
     response.raise_for_status()
 
-=======
 from src.config import Settings
 
 def fetch_weather_data(city_config: dict, settings: Settings) -> dict:
@@ -41,5 +39,4 @@ def fetch_weather_data(city_config: dict, settings: Settings) -> dict:
     }
     response = requests.get(url, params=params, timeout=30)
     response.raise_for_status()
->>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
     return response.json()
