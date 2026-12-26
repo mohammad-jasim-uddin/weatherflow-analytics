@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "weather"
 version = "1.0.0"
-description = "AI-Powered 5G Network Operations Copilot"
+description = "WeatherFlow Analytics — Multi-City End-to-End ETL"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
