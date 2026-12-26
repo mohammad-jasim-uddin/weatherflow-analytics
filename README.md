@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # WeatherFlow Analytics — End-to-End ETL & Dashboard Project
 
 WeatherFlow Analytics is a complete Python → SQL → Dashboard project.  
@@ -175,7 +175,8 @@ Built a full ETL pipeline using Python, Pandas, SQL, SQLite, and Streamlit. Extr
 - Add PostgreSQL support
 - Add automated scheduled ETL
 - Add Docker support
-=======
+
+
 # WeatherFlow Analytics — Multi-City End-to-End ETL & Dashboard Project
 
 A complete Python → SQL → Dashboard project using Open-Meteo weather data for 10 global cities across Europe, Asia, Africa, North America, South America, and Oceania.
