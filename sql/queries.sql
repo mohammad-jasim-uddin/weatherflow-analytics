@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 -- WeatherFlow Analytics SQL Queries
 
 -- 1. Full weather dataset
@@ -51,7 +50,7 @@ SELECT
     wind_speed_max_kmh
 FROM weather_daily
 ORDER BY date;
-=======
+
 -- Full weather dataset
 SELECT * FROM weather_daily ORDER BY continent, country, city, date;
 
@@ -68,4 +67,3 @@ SELECT city,country,continent,COUNT(*) AS rainy_days FROM weather_daily WHERE is
 
 -- Highest rainfall city
 SELECT city,country,continent,ROUND(SUM(precipitation_mm),2) AS total_precipitation_mm FROM weather_daily GROUP BY city,country,continent ORDER BY total_precipitation_mm DESC LIMIT 1;
->>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
