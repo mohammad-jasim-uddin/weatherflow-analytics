@@ -1,5 +1,4 @@
 from pathlib import Path
-<<<<<<< HEAD
 
 import pandas as pd
 from sqlalchemy import create_engine, text
@@ -74,7 +73,6 @@ def load_weather_data(df: pd.DataFrame, database_path: str) -> None:
                 ),
                 row.to_dict(),
             )
-=======
 import pandas as pd
 from sqlalchemy import create_engine, text
 
@@ -99,4 +97,3 @@ def load_weather_data(dataframes: list[pd.DataFrame], database_path: str) -> Non
                 INSERT OR REPLACE INTO weather_daily (date,city,country,continent,latitude,longitude,timezone,temperature_max_c,temperature_min_c,avg_temp_c,temperature_range_c,precipitation_mm,wind_speed_max_kmh,is_rainy_day,loaded_at_utc)
                 VALUES (:date,:city,:country,:continent,:latitude,:longitude,:timezone,:temperature_max_c,:temperature_min_c,:avg_temp_c,:temperature_range_c,:precipitation_mm,:wind_speed_max_kmh,:is_rainy_day,:loaded_at_utc)
             """), row.to_dict())
->>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
