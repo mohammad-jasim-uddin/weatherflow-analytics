@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # WeatherFlow Analytics — Project Notes
 
 ## Business Use Case
@@ -20,3 +21,8 @@ This project proves that you can build a complete data workflow from source syst
 - Storage: SQLite
 - Query layer: SQL
 - Dashboard: Streamlit and Plotly
+=======
+# Project Notes
+
+This upgraded version demonstrates multi-city ingestion, country and continent analytics, SQL reporting, dashboard filters, and comparison charts.
+>>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683

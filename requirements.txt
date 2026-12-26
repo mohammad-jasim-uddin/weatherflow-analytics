@@ -4,4 +4,8 @@ SQLAlchemy==2.0.32
 streamlit==1.37.1
 plotly==6.8.0
 python-dotenv==1.0.1
+<<<<<<< HEAD
 watchdog==6.0.0
+=======
+watchdog==3.0.0
+>>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683

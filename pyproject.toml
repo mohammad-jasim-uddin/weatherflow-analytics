@@ -27,4 +27,8 @@ line-length = 88
 
 [tool.ruff]
 line-length = 88
+<<<<<<< HEAD
 target-version = "py311"
+=======
+target-version = "py311"
+>>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
