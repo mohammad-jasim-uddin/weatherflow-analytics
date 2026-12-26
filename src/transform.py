@@ -1,5 +1,4 @@
 from datetime import datetime, timezone
-<<<<<<< HEAD
 
 import pandas as pd
 
@@ -78,7 +77,7 @@ def transform_weather_data(raw_data: dict, settings: Settings) -> pd.DataFrame:
     ]
 
     return df[ordered_columns]
-=======
+
 import pandas as pd
 
 def transform_weather_data(raw_data: dict, city_config: dict) -> pd.DataFrame:
@@ -104,4 +103,3 @@ def transform_weather_data(raw_data: dict, city_config: dict) -> pd.DataFrame:
     df["is_rainy_day"] = df["precipitation_mm"].fillna(0).gt(0).astype(int)
     df["loaded_at_utc"] = datetime.now(timezone.utc).isoformat()
     return df[["date","city","country","continent","latitude","longitude","timezone","temperature_max_c","temperature_min_c","avg_temp_c","temperature_range_c","precipitation_mm","wind_speed_max_kmh","is_rainy_day","loaded_at_utc"]]
->>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
