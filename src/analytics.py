@@ -1,5 +1,4 @@
 import sqlite3
-<<<<<<< HEAD
 
 import pandas as pd
 
@@ -105,7 +104,6 @@ def get_temperature_extremes(database_path: str, city: str) -> pd.DataFrame:
         coldest = pd.read_sql_query(query2, connection, params=(city,))
 
     return pd.concat([hottest, coldest], ignore_index=True)
-=======
 import pandas as pd
 
 def read_sql(database_path: str, query: str, params=()):
@@ -134,4 +132,3 @@ def get_temperature_extremes(database_path: str, city: str) -> pd.DataFrame:
     hot = read_sql(database_path, "SELECT 'Hottest Day' metric,date,city,country,continent,temperature_max_c value_c FROM weather_daily WHERE city=? ORDER BY temperature_max_c DESC LIMIT 1", (city,))
     cold = read_sql(database_path, "SELECT 'Coldest Day' metric,date,city,country,continent,temperature_min_c value_c FROM weather_daily WHERE city=? ORDER BY temperature_min_c ASC LIMIT 1", (city,))
     return pd.concat([hot,cold], ignore_index=True)
->>>>>>> 5ea2e751220eabd64d9f9a1e5cea8c92ca667683
